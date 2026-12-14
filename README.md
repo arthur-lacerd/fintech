@@ -1,70 +1,116 @@
-# Sistema FINTECH
+# Fintech
 
-Sistema de controle financeiro desenvolvido ao longo do ano durante o curso de ADS na FIAP, o mesmo compõe funcionalidades de 
-criação, edição e remoção de movimentaçãoes separadas em despesa ou receita, categorias que podem ser atribuidas a movimentações, criação,edição e alteração de metas fincanceiras
-e apresentação das informações de movimentações no geral ou por categorias e porcentagem alcançada de metas com um dashboard com saldo real.
+Sistema de controle financeiro pessoal desenvolvido durante o curso de Análise e Desenvolvimento de Sistemas (FIAP).
 
-# Tecnologias Usadas
+O usuário cria uma conta, registra **movimentações** (receitas e despesas), organiza-as por **categorias**, define **metas financeiras** e acompanha tudo em um painel com saldo, resumo de receitas e despesas e o progresso de cada meta.
 
-o sistema funciona em 3 partes separadas em containers Docker:
+## Prévia
 
-## Back-end (API REST)
-- **Java 21** e **Spring Boot 4.1** (Spring Web) para os endpoints REST
-- **Spring Data JPA / Hibernate** para o acesso ao banco, com as camadas Model, Repository, Service e Controller
-- **Bean Validation** para validar os dados recebidos (retorna 400 quando inválidos)
-- **Maven** para gerenciar as dependências e o build
+| Login                        |
+| ---------------------------- |
+| ![Login](docs/img/login.png) |
+|                              |
 
-## Banco de dados
-- **Oracle Database Free**, executado em container (imagem `gvenzl/oracle-free`)
-- Tabelas criadas pelo script `init.sql` na primeira inicialização
 
-## Front-end
-- **Next.js 16** (App Router) com **React** e **TypeScript**
-- **Tailwind CSS** para o estilo
-- Rotas de API do Next funcionando como proxy entre o navegador e a API Spring
+| Painel inicial                 |
+| ------------------------------ |
+| ![Painel](docs/img/inicio.png) |
+|                                |
+
+| Movimentações                                |
+| -------------------------------------------- |
+| ![Movimentações](docs/img/movimentacoes.png) |
+|                                              |
+
+| Metas                         |
+| ----------------------------  |
+| ![Metas](docs/img/metas.png)  |
+|                               |
+
+## Funcionalidades
+
+- Cadastro e login de usuários
+- Criação, edição e exclusão de movimentações (receita ou despesa, com data e recorrência)
+- Categorias que podem ser atribuídas às movimentações
+- Criação, edição e exclusão de metas financeiras, com o percentual alcançado
+- Painel com saldo atual, totais por tipo e gráfico
+- Cada usuário acessa apenas os próprios dados
+
+## Tecnologias
+
+O sistema roda em três serviços, cada um em seu container Docker.
+
+**Back-end (API REST)**
+- Java 21 e Spring Boot 4.1 (Spring Web)
+- Spring Data JPA / Hibernate, em camadas: Model, Repository, Service e Controller
+- Bean Validation (retorna `400` para dados inválidos e `404` para recursos inexistentes)
+- Maven
+
+**Banco de dados**
+- Oracle Database Free (imagem `gvenzl/oracle-free`)
+- Tabelas e dados de exemplo criados na primeira inicialização, pelo `tabelas.sql`
+
+**Front-end**
+- Next.js 16 (App Router), React e TypeScript
+- Tailwind CSS
+- Rotas de API do Next como proxy entre o navegador e a API Spring
 - Context API e hooks (`useState`, `useEffect`) para o estado da aplicação
 
-## Infraestrutura
-- **Docker** e **Docker Compose**, para subir tudo com um único comando
-Back-end: Java 21 + Spring Boot (Maven) + Oracle (Conecxão com o bando daFIAP).
-Front-end: Next.js (App Router) + TypeScript + Tailwind.
+**Infraestrutura**
+- Docker e Docker Compose: um único comando sobe banco, API e front-end
 
-# Como executar o projeto:
+## Como executar
 
+**Pré-requisito:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado e **aberto**.
 
 1. Clone o repositório:
 
-```
+```bash
 git clone https://github.com/arthur-lacerd/fintech
 ```
 
-2. Entre na pasta do projeto:
+2. Entre na pasta:
 
-```
+```bash
 cd fintech
 ```
 
-3. Suba os serviços (Bando de dados, Api e Front-End):
+3. Suba os serviços (banco de dados, API e front-end):
 
-```
+```bash
 docker compose up
 ```
 
-4. Abra o navegador em **http://localhost:3000**
+Na primeira vez, o download das imagens e a inicialização do banco levam alguns minutos.
 
-## Login de teste
-- E-mail: teste@fintech.com
-- Senha: teste123
+4. Abra http://localhost:3000
 
-## Endereços
+### Login de teste
 
-- Front-end | http://localhost:3000
-- API-REST  | http://localhost:8080
+| E-mail | Senha |
+|---|---|
+| `teste@fintech.com` | `teste123` |
 
+### Endereços
 
-# Problemas comuns
+| Serviço | URL |
+|---|---|
+| Front-end | http://localhost:3000 |
+| API REST | http://localhost:8080 |
+| Oracle | `localhost:1521` (serviço `FREEPDB1`) |
 
-- **Login dá erro logo após subir:** a API ainda está iniciando. Aguarde o
-  `Started FintechApplication` e tente de novo.
-- **Porta em uso:** feche o programa que usa a porta 3000, 8080 ou 1521, ou
-  altere a porta no `docker-compose.yml`.
+### Problemas comuns
+
+- **Login dá erro logo após subir:** a API ainda está iniciando. Aguarde a linha `Started FintechApplication` nos logs e tente de novo.
+- **Porta em uso:** feche o programa que usa as portas 3000, 8080 ou 1521, ou altere a porta no `docker-compose.yml`.
+- **Recomeçar com o banco limpo:** `docker compose down -v` e depois `docker compose up`.
+
+## Limitações conhecidas e próximos passos
+
+- As senhas ainda são guardadas em texto puro: usar hash (BCrypt)
+- O login protege as telas, mas a API não exige token: adicionar autenticação com JWT
+- Testes automatizados
+
+## Autor
+
+**Arthur Miguel Lacerda**: [LinkedIn](https://www.linkedin.com/in/arthur-lacerda-28b9ab393) · [GitHub](https://github.com/arthur-lacerd)
