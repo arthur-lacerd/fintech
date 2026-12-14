@@ -105,12 +105,6 @@ Na primeira vez, o download das imagens e a inicialização do banco levam algun
 - **Porta em uso:** feche o programa que usa as portas 3000, 8080 ou 1521, ou altere a porta no `docker-compose.yml`.
 - **Recomeçar com o banco limpo:** `docker compose down -v` e depois `docker compose up`.
 
-## Limitações conhecidas e próximos passos
-
-- As senhas ainda são guardadas em texto puro: usar hash (BCrypt)
-- O login protege as telas, mas a API não exige token: adicionar autenticação com JWT
-- Testes automatizados
-
 ## Autor
 
 **Arthur Miguel Lacerda**: [LinkedIn](https://www.linkedin.com/in/arthur-lacerda-28b9ab393) · [GitHub](https://github.com/arthur-lacerd)
